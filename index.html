@@ -549,42 +549,9 @@ footer b {
     <p>Выбирай подходящий пакет</p>
   </div>
 
-  <div class="products">
-
-    <div class="card">
-      <div class="star-icon">⭐</div>
-      <h3>100 Stars</h3>
-      <p>Начальный пакет</p>
-      <div class="price">136 ₽</div>
-      <button onclick="buy(100)">КУПИТЬ ↗</button>
-    </div>
-
-    <div class="card">
-      <div class="star-icon">⭐</div>
-      <h3>250 Stars</h3>
-      <p>Популярный выбор</p>
-      <div class="price">340 ₽</div>
-      <button onclick="buy(250)">КУПИТЬ ↗</button>
-    </div>
-
-    <div class="card popular">
-      <div class="popular-label">POPULAR</div>
-      <div class="star-icon">⭐</div>
-      <h3>500 Stars</h3>
-      <p>Для активных пользователей</p>
-      <div class="price">680 ₽</div>
-      <button onclick="buy(500)">КУПИТЬ ↗</button>
-    </div>
-
-    <div class="card">
-      <div class="star-icon">⭐</div>
-      <h3>1000 Stars</h3>
-      <p>Максимальный пакет</p>
-      <div class="price">1 360 ₽</div>
-      <button onclick="buy(1000)">КУПИТЬ ↗</button>
-    </div>
-
-  </div>
+ <div class="products" id="products">
+  <p style="color:#e8c477">Загружаем каталог...</p>
+</div>
 </section>
 
 <section class="features" id="advantages">
@@ -677,9 +644,86 @@ footer b {
 </footer>
 
 <script>
+
+const SUPABASE_URL = "https://nttwzzelzvhlqpgwxkmr.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_8e1qK5V5XfN4hLlPzoS4Vw_7UHl_uxY";
+
+async function loadProducts() {
+  const container = document.getElementById("products");
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/products?select=name,stars,price_rub&active=eq.true&order=stars.asc`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Ошибка загрузки каталога");
+    }
+
+    const products = await response.json();
+    container.replaceChildren();
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "card" +
+        (product.stars === 500 ? " popular" : "");
+
+      if (product.stars === 500) {
+        const label = document.createElement("div");
+        label.className = "popular-label";
+        label.textContent = "POPULAR";
+        card.appendChild(label);
+      }
+
+      const icon = document.createElement("div");
+      icon.className = "star-icon";
+      icon.textContent = "⭐";
+
+      const title = document.createElement("h3");
+      title.textContent = product.stars + " Stars";
+
+      const description = document.createElement("p");
+      description.textContent =
+        product.stars === 500
+          ? "Популярный выбор"
+          : "Telegram Stars";
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent =
+        new Intl.NumberFormat("ru-RU").format(product.price_rub) + " ₽";
+
+      const button = document.createElement("button");
+      button.textContent = "КУПИТЬ ↗";
+      button.addEventListener("click", () => buy(product.stars));
+
+      card.append(icon, title, description, price, button);
+      container.appendChild(card);
+    });
+
+    if (products.length === 0) {
+      container.textContent = "Товары пока недоступны.";
+    }
+
+  } catch (error) {
+    container.textContent = "Не удалось загрузить каталог.";
+    console.error(error);
+  }
+}
+
 function buy(amount) {
-  const url = "https://t.me/richtttbot?start=stars_" + amount;
-  window.location.href = url;
+  window.location.href =
+    "https://t.me/richtttbot?start=stars_" + amount;
+}
+
+loadProducts();
+
 }
 </script>
 
