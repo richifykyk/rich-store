@@ -3,174 +3,346 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>RICHT — Telegram Stars</title>
+<title>RICHTT — Premium Stars</title>
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ background:#090909;
+ color:#fff;
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
 }
 
-body {
-  background: #090909;
-  color: #fff;
-  font-family: Arial, sans-serif;
+:root{
+ --gold:#e8c477;
+ --border:rgba(232,196,119,.15);
 }
 
-header {
-  height: 75px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #252018;
+header{
+ height:82px;
+ padding:0 8%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #222;
+ background:rgba(9,9,9,.95);
+ position:sticky;
+ top:0;
+ z-index:10;
+ backdrop-filter:blur(15px);
 }
 
-.logo {
-  color: #d6b36a;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 3px;
+.logo{
+ font-size:26px;
+ font-weight:900;
+ letter-spacing:5px;
+ color:var(--gold);
+}
+.logo span{color:white}
+
+nav{display:flex;gap:32px}
+nav a{
+ color:#aaa;
+ text-decoration:none;
+ font-size:13px;
+}
+nav a:hover{color:var(--gold)}
+
+.header-btn{
+ background:#e8c477;
+ color:#111;
+ padding:12px 19px;
+ border-radius:7px;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:800;
 }
 
-nav a {
-  color: #aaa;
-  text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
+.hero{
+ min-height:590px;
+ padding:110px 20px 100px;
+ text-align:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:radial-gradient(ellipse at 50% 40%,#49371b 0%,#1b160e 30%,#090909 72%);
 }
 
-.hero {
-  min-height: 490px;
-  padding: 110px 20px 70px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 30%,
-    #382b16 0%, #17130c 30%, #090909 72%);
+.tag{
+ display:inline-block;
+ padding:9px 17px;
+ border:1px solid var(--border);
+ border-radius:30px;
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:3px;
+ margin-bottom:30px;
 }
 
-.tag {
-  color: #d6b36a;
-  font-size: 12px;
-  letter-spacing: 3px;
+.hero h1{
+ font-size:clamp(65px,12vw,120px);
+ letter-spacing:12px;
+ font-weight:900;
+}
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+ color:#aaa;
+ font-size:14px;
+ line-height:1.9;
+ margin-top:25px;
 }
 
-h1 {
-  font-size: clamp(42px, 8vw, 75px);
-  margin: 24px 0 15px;
-  letter-spacing: 5px;
+.main-btn{
+ display:inline-block;
+ margin-top:35px;
+ padding:17px 30px;
+ border-radius:8px;
+ background:linear-gradient(120deg,#f5d994,#b58a43);
+ color:#111;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:900;
+ transition:.25s;
+}
+.main-btn:hover{transform:translateY(-4px)}
+
+.info{
+ display:flex;
+ justify-content:center;
+ gap:55px;
+ margin-top:65px;
+}
+.info-item{
+ color:#777;
+ font-size:11px;
+}
+.info-item b{
+ display:block;
+ color:var(--gold);
+ font-size:19px;
+ margin-bottom:7px;
 }
 
-.gold {
-  color: #d6b36a;
+.catalog{padding:100px 8%}
+
+.section-top{
+ text-align:center;
+ margin-bottom:55px;
+}
+.section-top small{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:10px;
+}
+.section-top h2{
+ font-size:37px;
+ margin-top:17px;
+}
+.section-top h2 span{color:var(--gold)}
+.section-top p{
+ color:#777;
+ font-size:13px;
+ margin-top:13px;
 }
 
-.hero p {
-  color: #999;
-  line-height: 1.7;
-  font-size: 16px;
+.products{
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:17px;
 }
 
-.btn {
-  display: inline-block;
-  margin-top: 32px;
-  padding: 16px 35px;
-  background: linear-gradient(135deg,#f1d58d,#a77b32);
-  color: #100e09;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 9px;
-  transition: .2s;
+.card{
+ position:relative;
+ padding:30px 22px;
+ min-height:310px;
+ border:1px solid #29251d;
+ border-radius:15px;
+ background:linear-gradient(145deg,#191816,#0e0e0e);
+ transition:.3s;
+ overflow:hidden;
+}
+.card:hover{
+ transform:translateY(-8px);
+ border-color:#c9a65f;
+ box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+.card.popular{
+ border-color:#c6a45e;
+ background:linear-gradient(145deg,#282115,#111);
 }
 
-.btn:active {
-  transform: scale(.97);
+.popular-label{
+ position:absolute;
+ right:12px;
+ top:12px;
+ font-size:9px;
+ letter-spacing:1px;
+ color:#111;
+ background:var(--gold);
+ padding:7px 10px;
+ border-radius:5px;
+ font-weight:900;
 }
 
-section {
-  padding: 65px 7%;
-  text-align: center;
+.star-icon{
+ width:62px;
+ height:62px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:32px;
+ border-radius:15px;
+ background:rgba(232,196,119,.09);
+ margin-bottom:25px;
 }
 
-h2 {
-  font-size: 30px;
-  margin-bottom: 35px;
+.card h3{
+ font-size:25px;
+ color:#fff;
 }
 
-.products {
-  display: grid;
-  grid-template-columns:
-  repeat(auto-fit,minmax(210px,1fr));
-  gap: 20px;
-  max-width: 950px;
-  margin: auto;
+.card p{
+ font-size:12px;
+ color:#777;
+ margin-top:10px;
 }
 
-.card {
-  padding: 30px 20px;
-  background: #141414;
-  border: 1px solid #30291d;
-  border-radius: 14px;
+.price{
+ font-size:27px;
+ font-weight:900;
+ color:var(--gold);
+ margin-top:20px;
+}
+.price small{
+ font-size:13px;
+ color:#aaa;
+ font-weight:500;
 }
 
-.card .star {
-  font-size: 32px;
-  margin-bottom: 15px;
+.card button{
+ width:100%;
+ padding:14px;
+ margin-top:23px;
+ background:transparent;
+ border:1px solid #9c7d43;
+ color:var(--gold);
+ border-radius:7px;
+ font-weight:800;
+ font-size:11px;
+ cursor:pointer;
+ transition:.2s;
+}
+.card button:hover{
+ background:var(--gold);
+ color:#111;
 }
 
-.card h3 {
-  color: #e4c47f;
-  margin-bottom: 10px;
+.features{
+ padding:80px 8%;
+ background:#0e0e0e;
+ border-top:1px solid #222;
+ border-bottom:1px solid #222;
+}
+.features h2{
+ text-align:center;
+ font-size:32px;
+}
+.features h2 span{color:var(--gold)}
+
+.feature-grid{
+ max-width:1000px;
+ margin:50px auto 0;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.feature{
+ padding:30px;
+ background:#151515;
+ border:1px solid #292929;
+ border-radius:12px;
+}
+.feature-icon{
+ font-size:25px;
+ margin-bottom:20px;
+}
+.feature b{
+ font-size:15px;
+ color:var(--gold);
+}
+.feature p{
+ font-size:12px;
+ color:#777;
+ margin-top:12px;
+ line-height:1.7;
 }
 
-.card p {
-  color: #888;
-  font-size: 14px;
+.telegram{
+ padding:100px 20px;
+ text-align:center;
+ background:radial-gradient(ellipse at center,#282014,#090909 70%);
+}
+.telegram h2{font-size:35px}
+.telegram h2 span{color:var(--gold)}
+.telegram p{
+ color:#888;
+ font-size:13px;
+ margin-top:15px;
 }
 
-.card button {
-  margin-top: 22px;
-  width: 100%;
-  padding: 13px;
-  border: none;
-  border-radius: 7px;
-  background: #d6b36a;
-  font-weight: bold;
-  cursor: pointer;
+footer{
+ padding:35px 8%;
+ border-top:1px solid #222;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:#666;
+ font-size:11px;
+}
+footer b{
+ color:var(--gold);
+ letter-spacing:3px;
 }
 
-.info {
-  color: #999;
-  line-height: 1.8;
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,1fr)}
 }
-
-footer {
-  padding: 30px 15px;
-  text-align: center;
-  color: #666;
-  border-top: 1px solid #252018;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  header {
-    padding: 0 20px;
-  }
-
-  nav a {
-    margin-left: 10px;
-    font-size: 12px;
-  }
-
-  .hero {
-    padding-top: 90px;
-  }
-
-  section {
-    padding: 50px 20px;
-  }
+@media(max-width:600px){
+ header{height:70px;padding:0 18px}
+ .logo{font-size:21px}
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .header-btn{display:none}
+ .hero{min-height:570px;padding:80px 15px}
+ .hero h1{letter-spacing:5px}
+ .info{gap:22px}
+ .info-item b{font-size:16px}
+ .catalog{padding:75px 17px}
+ .section-top h2{font-size:29px}
+ .products{gap:12px}
+ .card{padding:22px 14px;min-height:300px}
+ .card h3{font-size:21px}
+ .card button{font-size:10px}
+ .price{font-size:24px}
+ .feature-grid{grid-template-columns:1fr}
+ .features{padding:70px 18px}
+ .telegram h2{font-size:28px}
+ footer{
+  padding:25px 18px;
+  gap:15px;
+  flex-direction:column;
+ }
 }
 </style>
 </head>
@@ -178,85 +350,137 @@ footer {
 <body>
 
 <header>
-  <div class="logo">RICHT.</div>
-  <nav>
-    <a href="#catalog">Каталог</a>
-    <a href="https://t.me/richtttbot">Бот</a>
-  </nav>
+ <div class="logo">RICHTT<span>.</span></div>
+
+ <nav>
+  <a href="#catalog">Каталог</a>
+  <a href="#advantages">Преимущества</a>
+  <a href="#telegram">Контакты</a>
+ </nav>
+
+ <a class="header-btn" href="https://t.me/richtttbot">
+  TELEGRAM ↗
+ </a>
 </header>
 
-<div class="hero">
-  <div class="tag">PREMIUM TELEGRAM STORE</div>
-  <h1>YOUR <span class="gold">STARS.</span></h1>
-  <p>
-    Telegram Stars в несколько простых шагов.<br>
-    Удобное оформление заказа через Telegram.
-  </p>
-  <a href="#catalog" class="btn">КУПИТЬ ЗВЁЗДЫ →</a>
-</div>
+<section class="hero">
+ <div class="tag">✦ PREMIUM TELEGRAM STORE</div>
 
-<section id="catalog">
-  <h2>Выбери свой <span class="gold">пакет</span></h2>
+ <h1>RICHTT<span>.</span></h1>
 
-  <div class="products">
+ <p>
+  Твой мир Telegram Stars.<br>
+  Выбирай пакет и переходи к оформлению заказа.
+ </p>
 
-    <div class="card">
-      <div class="star">⭐</div>
-      <h3>100 Stars</h3>
-      <p>Пакет Telegram Stars</p>
-      <button onclick="buy(100)">Выбрать</button>
-    </div>
+ <a href="#catalog" class="main-btn">
+  ПЕРЕЙТИ В КАТАЛОГ ↗
+ </a>
 
-    <div class="card">
-      <div class="star">⭐</div>
-      <h3>250 Stars</h3>
-      <p>Пакет Telegram Stars</p>
-      <button onclick="buy(250)">Выбрать</button>
-    </div>
-
-    <div class="card">
-      <div class="star">⭐</div>
-      <h3>500 Stars</h3>
-      <p>Пакет Telegram Stars</p>
-      <button onclick="buy(500)">Выбрать</button>
-    </div>
-
-    <div class="card">
-      <div class="star">⭐</div>
-      <h3>1000 Stars</h3>
-      <p>Пакет Telegram Stars</p>
-      <button onclick="buy(1000)">Выбрать</button>
-    </div>
-
+ <div class="info">
+  <div class="info-item">
+   <b>24/7</b>
+   Доступ к магазину
   </div>
+  <div class="info-item">
+   <b>4</b>
+   Пакета Stars
+  </div>
+  <div class="info-item">
+   <b>BOT</b>
+   Telegram
+  </div>
+ </div>
 </section>
 
-<section>
-  <h2>Почему <span class="gold">RICHT?</span></h2>
-  <p class="info">
-    Удобное оформление заказов<br>
-    Поддержка через Telegram<br>
-    Современный интерфейс
-  </p>
-  <a class="btn" href="https://t.me/richtttbot">
-    ОТКРЫТЬ БОТА
-  </a>
+<section class="catalog" id="catalog">
+
+ <div class="section-top">
+  <small>OUR PRODUCTS</small>
+  <h2>ВЫБЕРИ СВОИ <span>STARS.</span></h2>
+  <p>Выбирай пакет по подходящей цене</p>
+ </div>
+
+ <div class="products">
+
+  <div class="card">
+   <div class="star-icon">⭐</div>
+   <h3>100 Stars</h3>
+   <p>Начальный пакет</p>
+   <div class="price">136 ₽</div>
+   <button onclick="buy(100)">КУПИТЬ ↗</button>
+  </div>
+
+  <div class="card">
+   <div class="star-icon">⭐</div>
+   <h3>250 Stars</h3>
+   <p>Популярный выбор</p>
+   <div class="price">340 ₽</div>
+   <button onclick="buy(250)">КУПИТЬ ↗</button>
+  </div>
+
+  <div class="card popular">
+   <div class="popular-label">POPULAR</div>
+   <div class="star-icon">⭐</div>
+   <h3>500 Stars</h3>
+   <p>Для активных пользователей</p>
+   <div class="price">680 ₽</div>
+   <button onclick="buy(500)">КУПИТЬ ↗</button>
+  </div>
+
+  <div class="card">
+   <div class="star-icon">⭐</div>
+   <h3>1000 Stars</h3>
+   <p>Максимальный пакет</p>
+   <div class="price">1 360 ₽</div>
+   <button onclick="buy(1000)">КУПИТЬ ↗</button>
+  </div>
+
+ </div>
+</section>
+
+<section class="features" id="advantages">
+ <h2>ПОЧЕМУ <span>RICHTT?</span></h2>
+
+ <div class="feature-grid">
+  <div class="feature">
+   <div class="feature-icon">⚡</div>
+   <b>Простота</b>
+   <p>Удобный каталог и понятный переход к оформлению заказа.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">💎</div>
+   <b>Premium стиль</b>
+   <p>Современный дизайн и удобный интерфейс магазина.</p>
+  </div>
+
+  <div class="feature">
+   <div class="feature-icon">🤖</div>
+   <b>Telegram Bot</b>
+   <p>Переход к заказам прямо через Telegram.</p>
+  </div>
+ </div>
+</section>
+
+<section class="telegram" id="telegram">
+ <h2>WELCOME TO <span>RICHTT.</span></h2>
+ <p>Переходи в наш Telegram-магазин</p>
+
+ <a class="main-btn" href="https://t.me/richtttbot">
+  ОТКРЫТЬ TELEGRAM ↗
+ </a>
 </section>
 
 <footer>
-  © 2026 RICHT. Все права защищены.
+ <b>RICHTT.</b>
+ <span>© 2026 RICHTT | STARS STORE</span>
 </footer>
 
 <script>
-function buy(amount) {
-  const message =
-    `Здравствуйте! Хочу заказать ${amount} Telegram Stars.`;
-
-  const url =
-    "https://t.me/richtttbot?start=" +
-    encodeURIComponent("stars_" + amount);
-
-  window.location.href = url;
+function buy(amount){
+ const url="https://t.me/richtttbot?start=stars_"+amount;
+ window.location.href=url;
 }
 </script>
 
