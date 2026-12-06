@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>RICHT — Telegram Stars</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #252018;
+}
+
+.logo {
+  color: #d6b36a;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: 490px;
+  padding: 110px 20px 70px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 30%,
+    #382b16 0%, #17130c 30%, #090909 72%);
+}
+
+.tag {
+  color: #d6b36a;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  margin: 24px 0 15px;
+  letter-spacing: 5px;
+}
+
+.gold {
+  color: #d6b36a;
+}
+
+.hero p {
+  color: #999;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 16px 35px;
+  background: linear-gradient(135deg,#f1d58d,#a77b32);
+  color: #100e09;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+section {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+h2 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns:
+  repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.card {
+  padding: 30px 20px;
+  background: #141414;
+  border: 1px solid #30291d;
+  border-radius: 14px;
+}
+
+.card .star {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #e4c47f;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #888;
+  font-size: 14px;
+}
+
+.card button {
+  margin-top: 22px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background: #d6b36a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.info {
+  color: #999;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  color: #666;
+  border-top: 1px solid #252018;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 0 20px;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 90px;
+  }
+
+  section {
+    padding: 50px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RICHT.</div>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="https://t.me/richtttbot">Бот</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">PREMIUM TELEGRAM STORE</div>
+  <h1>YOUR <span class="gold">STARS.</span></h1>
+  <p>
+    Telegram Stars в несколько простых шагов.<br>
+    Удобное оформление заказа через Telegram.
+  </p>
+  <a href="#catalog" class="btn">КУПИТЬ ЗВЁЗДЫ →</a>
+</div>
+
+<section id="catalog">
+  <h2>Выбери свой <span class="gold">пакет</span></h2>
+
+  <div class="products">
+
+    <div class="card">
+      <div class="star">⭐</div>
+      <h3>100 Stars</h3>
+      <p>Пакет Telegram Stars</p>
+      <button onclick="buy(100)">Выбрать</button>
+    </div>
+
+    <div class="card">
+      <div class="star">⭐</div>
+      <h3>250 Stars</h3>
+      <p>Пакет Telegram Stars</p>
+      <button onclick="buy(250)">Выбрать</button>
+    </div>
+
+    <div class="card">
+      <div class="star">⭐</div>
+      <h3>500 Stars</h3>
+      <p>Пакет Telegram Stars</p>
+      <button onclick="buy(500)">Выбрать</button>
+    </div>
+
+    <div class="card">
+      <div class="star">⭐</div>
+      <h3>1000 Stars</h3>
+      <p>Пакет Telegram Stars</p>
+      <button onclick="buy(1000)">Выбрать</button>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Почему <span class="gold">RICHT?</span></h2>
+  <p class="info">
+    Удобное оформление заказов<br>
+    Поддержка через Telegram<br>
+    Современный интерфейс
+  </p>
+  <a class="btn" href="https://t.me/richtttbot">
+    ОТКРЫТЬ БОТА
+  </a>
+</section>
+
+<footer>
+  © 2026 RICHT. Все права защищены.
+</footer>
+
+<script>
+function buy(amount) {
+  const message =
+    `Здравствуйте! Хочу заказать ${amount} Telegram Stars.`;
+
+  const url =
+    "https://t.me/richtttbot?start=" +
+    encodeURIComponent("stars_" + amount);
+
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
